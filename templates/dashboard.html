@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Restaurant Order Management System</h1>
+
+    <div class="container">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="dashboard-grid">
+
+            <a href="/add_order" class="card">🍽<br>Add Order</a>
+
+            <a href="/view_orders" class="card">📋<br>View Orders</a>
+
+            <a href="/update_status" class="card">🔄<br>Update Status</a>
+
+            <a href="/order_history" class="card">📜<br>Order History</a>
+
+            <a href="/sales_report" class="card">📊<br>Sales Report</a>
+
+            <a href="/" class="card logout-card">🚪<br>Logout</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

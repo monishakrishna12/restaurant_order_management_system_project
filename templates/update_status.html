@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Order Status</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Restaurant Order Management System</h1>
+
+<div class="container">
+
+<h2>Update Order Status</h2>
+
+<form action="/update_status" method="POST">
+
+<label>Order ID</label>
+<input type="number" name="order_id" placeholder="Enter Order ID" required>
+
+<label>Select Status</label>
+
+<select name="status" style="width:100%; padding:10px; margin-top:10px; margin-bottom:20px;">
+    <option>Pending</option>
+    <option>Accepted</option>
+    <option>Preparing</option>
+    <option>Ready</option>
+    <option>Completed</option>
+</select>
+
+<button type="submit">Update Status</button>
+
+{% if message %}
+<p style="margin-top:15px; font-weight:bold; color: {% if 'No order' in message or 'required' in message %}red{% else %}green{% endif %};">
+    {{ message }}
+</p>
+{% endif %}
+
+</form>
+
+<br>
+
+<form action="/dashboard" method="GET">
+    <button type="submit">Back to Dashboard</button>
+</form>
+
+</div>
+
+</body>
+</html>

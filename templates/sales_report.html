@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Report</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Restaurant Order Management System</h1>
+
+<div class="container">
+
+<h2>Sales Report</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>Total Orders</th>
+        <th>Total Sales</th>
+        <th>GST (5%)</th>
+        <th>Most Ordered Item</th>
+    </tr>
+
+    <tr>
+        <td>{{ total_orders }}</td>
+        <td>₹{{ "%.2f"|format(total_sales) }}</td>
+        <td>₹{{ "%.2f"|format(gst) }}</td>
+        <td>{{ most_ordered }}</td>
+    </tr>
+
+</table>
+
+<br>
+
+<a href="/dashboard">
+<button type="button">Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>

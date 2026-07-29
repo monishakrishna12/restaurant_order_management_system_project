@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" 
+    href="{{ url_for('static', 
+    filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Restaurant Order Management System</h1>
+
+<form action="/dashboard" method="GET">
+
+<h2>Login</h2>
+
+<label>Username</label>
+<input type="text" placeholder="Enter Username">
+
+<label>Password</label>
+<input type="password" placeholder="Enter Password">
+
+<button type="submit">Login</button>
+
+</form>
+</body>
+</html>

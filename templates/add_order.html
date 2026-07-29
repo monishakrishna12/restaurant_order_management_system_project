@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Restaurant Order Management System</h1>
+
+<form action="/add_order" method="POST">
+
+    <h2>Add Order</h2>
+
+    <label>Table Number</label>
+    <input type="number" name="table_number" placeholder="Enter Table Number" required>
+
+    <label>Food Item</label>
+    <input type="text" name="item_name" placeholder="Enter Food Item" required>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" placeholder="Enter Quantity" required>
+
+    <button type="submit">Add Order</button>
+
+    {% if message %}
+    <p style="margin-top:15px; font-weight:bold; color: {% if 'not found' in message or 'required' in message %}red{% else %}green{% endif %};">
+        {{ message }}
+    </p>
+    {% endif %}
+
+    <br><br>
+
+    <a href="/dashboard">
+        <button type="button">Back to Dashboard</button>
+    </a>
+
+</form>
+
+</body>
+</html>
