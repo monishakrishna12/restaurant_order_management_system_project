@@ -1,0 +1,83 @@
+### Login
+POST http://127.0.0.1:5000/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+### Add Restaurant
+POST http://127.0.0.1:5000/add_restaurant
+Content-Type: application/json
+
+{
+    "restaurant_name": "ABC Restaurant",
+    "address": "Mysore"
+}
+
+### Create Admin
+POST http://127.0.0.1:5000/create_admin
+Content-Type: application/json
+
+{
+    "username": "admin1",
+    "password": "12345"
+}
+
+### Add Menu Item
+POST http://127.0.0.1:5000/add_menu
+Content-Type: application/json
+
+{
+    "restaurant_id": 1,
+    "name": "Masala Dosa",
+    "price": 80
+}
+
+### View Menu
+GET http://127.0.0.1:5000/view_menu/1
+
+
+### Place Order
+POST http://127.0.0.1:5000/place_order
+Content-Type: application/json
+
+{
+    "customer_name": "Sneha",
+    "menu_id": 1,
+    "quantity": 2
+}
+
+###view order
+GET http://127.0.0.1:5000/view_orders
+
+###update order status
+PUT http://127.0.0.1:5000/update_order_status/1
+Content-Type: application/json
+
+{
+    "status": "Completed"
+}
+
+###view order history
+GET http://127.0.0.1:5000/order_history
+
+
+### Update Menu
+PUT http://127.0.0.1:5000/update_menu/1
+Content-Type: application/json
+
+{
+    "name": "Special Masala Dosa",
+    "price": 100
+}
+
+### Delete Menu
+DELETE http://127.0.0.1:5000/delete_menu/1
+
+### Delete Restaurant
+DELETE http://127.0.0.1:5000/delete_restaurant/1
+
+### Search Menu
+GET http://127.0.0.1:5000/search_menu/Dosa

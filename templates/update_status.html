@@ -1,52 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Update Order Status</title>
-
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Kitchen Progress - OrderOps</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<h1>Restaurant Order Management System</h1>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            OrderOps
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Home
+            </a>
+            <a href="/dashboard" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                Dashboard
+            </a>
+            <a href="/manage_menu" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                Menu
+            </a>
+            <a href="/add_order" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add Order
+            </a>
+            <a href="/view_orders" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3-12H6a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 006 21h12a2.25 2.25 0 002.25-2.25V8.25A2.25 2.25 0 0018 6zM9 6v.75A2.25 2.25 0 016.75 9H6" />
+                </svg>
+                Orders
+            </a>
+            <a href="/login" class="nav-link logout">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
+                Logout
+            </a>
+        </div>
+    </nav>
 
-<div class="container">
+    <div class="main-wrapper">
+        <div class="container" style="max-width: 600px;">
+            <h1>Update Order Status</h1>
+            <p class="page-subtitle">Advance kitchen progress or archive completed order tickets</p>
 
-<h2>Update Order Status</h2>
+            <form action="/update_status" method="POST">
+                <div class="form-group">
+                    <label for="order_id">Select Active Order</label>
+                    {% if active_orders %}
+                    <select id="order_id" name="order_id" required>
+                        <option value="" disabled {% if not selected_order_id %}selected{% endif %}>Select an order to update</option>
+                        {% for ord in active_orders %}
+                        <option value="{{ ord['id'] }}" {% if selected_order_id == ord['id']|string %}selected{% endif %}>
+                            Order #{{ ord['id'] }} — Table {{ ord['table_number'] }} ({{ ord['item_name'] }}) [Current: {{ ord['status'] }}]
+                        </option>
+                        {% endfor %}
+                    </select>
+                    {% else %}
+                    <input type="number" id="order_id" name="order_id" value="{{ selected_order_id }}" placeholder="Enter Order ID (e.g. 1)" required>
+                    {% endif %}
+                </div>
 
-<form action="/update_status" method="POST">
+                <div class="form-group">
+                    <label for="status">Assign New Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Pending">Pending (Received in Kitchen)</option>
+                        <option value="Accepted">Accepted by Chef</option>
+                        <option value="Preparing">Preparing (Cooking in Progress)</option>
+                        <option value="Ready">Ready (Prepared & Waiting to Serve)</option>
+                        <option value="Completed">Completed (Fulfilled & Archive to History)</option>
+                    </select>
+                </div>
 
-<label>Order ID</label>
-<input type="number" name="order_id" placeholder="Enter Order ID" required>
+                <button type="submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    Update Kitchen Progress
+                </button>
 
-<label>Select Status</label>
+                {% if message %}
+                <div class="alert {% if 'No order' in message or 'Error' in message or 'required' in message %}alert-danger{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
 
-<select name="status" style="width:100%; padding:10px; margin-top:10px; margin-bottom:20px;">
-    <option>Pending</option>
-    <option>Accepted</option>
-    <option>Preparing</option>
-    <option>Ready</option>
-    <option>Completed</option>
-</select>
-
-<button type="submit">Update Status</button>
-
-{% if message %}
-<p style="margin-top:15px; font-weight:bold; color: {% if 'No order' in message or 'required' in message %}red{% else %}green{% endif %};">
-    {{ message }}
-</p>
-{% endif %}
-
-</form>
-
-<br>
-
-<form action="/dashboard" method="GET">
-    <button type="submit">Back to Dashboard</button>
-</form>
-
-</div>
+    <footer>
+        OrderOps &bull; Kitchen Operations Pipeline
+    </footer>
 
 </body>
 </html>

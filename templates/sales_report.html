@@ -1,44 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sales Report</title>
-
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Tax Analytics - OrderOps</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<h1>Restaurant Order Management System</h1>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            OrderOps
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Home
+            </a>
+            <a href="/dashboard" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                Dashboard
+            </a>
+            <a href="/manage_menu" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                Menu
+            </a>
+            <a href="/add_order" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add Order
+            </a>
+            <a href="/order_history" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                History
+            </a>
+            <a href="/sales_report" class="nav-link active">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+                Sales
+            </a>
+            <a href="/login" class="nav-link logout">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
+                Logout
+            </a>
+        </div>
+    </nav>
 
-<div class="container">
+    <div class="main-wrapper">
+        <div class="container container-wide">
+            <h1>Executive Sales & Tax Report</h1>
+            <p class="page-subtitle">Revenue totals, GST 5% breakdown, and menu performance metrics</p>
 
-<h2>Sales Report</h2>
+            <div class="stats-banner">
+                <div class="stat-box">
+                    <div class="stat-box-title">Fulfilled Orders</div>
+                    <div class="stat-box-val">{{ total_orders }}</div>
+                </div>
 
-<table border="1" width="100%">
-    <tr>
-        <th>Total Orders</th>
-        <th>Total Sales</th>
-        <th>GST (5%)</th>
-        <th>Most Ordered Item</th>
-    </tr>
+                <div class="stat-box">
+                    <div class="stat-box-title">Gross Revenue</div>
+                    <div class="stat-box-val" style="color: #059669;">₹{{ "%.2f"|format(total_sales) }}</div>
+                </div>
 
-    <tr>
-        <td>{{ total_orders }}</td>
-        <td>₹{{ "%.2f"|format(total_sales) }}</td>
-        <td>₹{{ "%.2f"|format(gst) }}</td>
-        <td>{{ most_ordered }}</td>
-    </tr>
+                <div class="stat-box">
+                    <div class="stat-box-title">GST Tax Collected (5%)</div>
+                    <div class="stat-box-val" style="color: var(--brand-accent);">₹{{ "%.2f"|format(gst) }}</div>
+                </div>
 
-</table>
+                <div class="stat-box">
+                    <div class="stat-box-title">Top Selling Dish</div>
+                    <div class="stat-box-val" style="font-size: 20px;">{{ most_ordered }}</div>
+                </div>
+            </div>
 
-<br>
+            <h2>Financial Metrics Summary</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Financial Metric</th>
+                            <th>Calculated Value</th>
+                            <th>Status Tag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Orders Fulfilled & Archived</td>
+                            <td><strong>{{ total_orders }} Orders</strong></td>
+                            <td><span class="badge badge-completed">Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>Gross Sales Revenue (Food Total)</td>
+                            <td><strong style="color: #059669; font-size: 16px;">₹{{ "%.2f"|format(total_sales) }}</strong></td>
+                            <td><span class="badge badge-completed">Recorded</span></td>
+                        </tr>
+                        <tr>
+                            <td>Applicable GST Liability (5%)</td>
+                            <td><strong style="color: var(--brand-accent);">₹{{ "%.2f"|format(gst) }}</strong></td>
+                            <td><span class="badge badge-ready">Calculated</span></td>
+                        </tr>
+                        <tr>
+                            <td>Most Popular Dish (Highest Volume)</td>
+                            <td><strong>{{ most_ordered }}</strong></td>
+                            <td><span class="badge badge-accepted">Top Performer</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
-<a href="/dashboard">
-<button type="button">Back to Dashboard</button>
-</a>
-
-</div>
+    <footer>
+        OrderOps &bull; Financial & Tax Analytics System
+    </footer>
 
 </body>
 </html>

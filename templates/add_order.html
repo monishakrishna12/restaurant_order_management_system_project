@@ -1,43 +1,135 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Add Order</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place New Order - OrderOps</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<h1>Restaurant Order Management System</h1>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            OrderOps
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Home
+            </a>
+            <a href="/dashboard" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                Dashboard
+            </a>
+            <a href="/manage_menu" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                Menu
+            </a>
+            <a href="/add_order" class="nav-link active">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add Order
+            </a>
+            <a href="/login" class="nav-link logout">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
+                Logout
+            </a>
+        </div>
+    </nav>
 
-<form action="/add_order" method="POST">
+    <div class="main-wrapper">
+        <div class="container" style="max-width: 600px;">
+            <h1>Place New Table Order</h1>
+            <p class="page-subtitle">Select a dining table, pick a dish from the menu, and dispatch to kitchen</p>
 
-    <h2>Add Order</h2>
+            <form action="/add_order" method="POST" id="orderForm">
+                <div class="form-group">
+                    <label for="table_number">Table Number</label>
+                    <input type="number" id="table_number" name="table_number" min="1" max="100" placeholder="e.g. Table 5" required>
+                </div>
 
-    <label>Table Number</label>
-    <input type="number" name="table_number" placeholder="Enter Table Number" required>
+                <div class="form-group">
+                    <label for="item_name">Select Menu Dish</label>
+                    {% if menu_items %}
+                    <select id="item_name" name="item_name" onchange="calculateTotal()" required>
+                        <option value="" data-price="0" disabled selected>Select a dish from active menu</option>
+                        {% for item in menu_items %}
+                        <option value="{{ item['name'] }}" data-price="{{ item['price'] }}">
+                            {{ item['name'] }} ({{ item['category'] or 'Main' }}) — ₹{{ "%.2f"|format(item['price']) }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    {% else %}
+                    <input type="text" id="item_name" name="item_name" placeholder="Enter Food Item Name" required>
+                    {% endif %}
+                </div>
 
-    <label>Food Item</label>
-    <input type="text" name="item_name" placeholder="Enter Food Item" required>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" oninput="calculateTotal()" required>
+                </div>
 
-    <label>Quantity</label>
-    <input type="number" name="quantity" placeholder="Enter Quantity" required>
+                <!-- Price Preview -->
+                <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 18px 20px; border-radius: 12px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Estimated Bill Total</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Auto-calculated price</div>
+                    </div>
+                    <div id="priceDisplay" style="font-size: 24px; font-weight: 800; color: var(--text-heading);">
+                        ₹0.00
+                    </div>
+                </div>
 
-    <button type="submit">Add Order</button>
+                <button type="submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                    </svg>
+                    Dispatch Order to Kitchen
+                </button>
 
-    {% if message %}
-    <p style="margin-top:15px; font-weight:bold; color: {% if 'not found' in message or 'required' in message %}red{% else %}green{% endif %};">
-        {{ message }}
-    </p>
-    {% endif %}
+                {% if message %}
+                <div class="alert {% if 'not found' in message or 'Error' in message or 'required' in message %}alert-danger{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
 
-    <br><br>
+    <script>
+        function calculateTotal() {
+            const select = document.getElementById('item_name');
+            const qtyInput = document.getElementById('quantity');
+            const display = document.getElementById('priceDisplay');
+            
+            if (!select || !qtyInput || !display) return;
+            
+            const selectedOption = select.options[select.selectedIndex];
+            const price = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+            const qty = parseInt(qtyInput.value) || 1;
+            
+            const total = price * qty;
+            display.innerText = '₹' + total.toFixed(2);
+        }
+    </script>
 
-    <a href="/dashboard">
-        <button type="button">Back to Dashboard</button>
-    </a>
-
-</form>
+    <footer>
+        OrderOps &bull; Instant Order Dispatch Module
+    </footer>
 
 </body>
 </html>

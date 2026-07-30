@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management - OrderOps</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <div class="brand-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            OrderOps
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Home
+            </a>
+            <a href="/dashboard" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25A2.25 2.25 0 0113.5 8.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                Dashboard
+            </a>
+            <a href="/manage_menu" class="nav-link active">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                Menu
+            </a>
+            <a href="/add_order" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add Order
+            </a>
+            <a href="/login" class="nav-link logout">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="container container-wide">
+            <h1>Menu Management Catalog</h1>
+            <p class="page-subtitle">Add new dishes, manage pricing, assign categories, and delete obsolete items</p>
+
+            <!-- Add Dish Form -->
+            <div style="background: var(--bg-subtle); padding: 24px; border-radius: 14px; border: 1px solid var(--border-light); margin-bottom: 32px;">
+                <h2 style="font-size: 18px; margin-bottom: 16px;">Add New Dish to Menu</h2>
+                
+                <form action="/manage_menu" method="POST">
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 14px; align-items: flex-end;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="name">Dish Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g. Masala Dosa, Margherita Pizza" required>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="Main Course">Main Course</option>
+                                <option value="Appetizer">Appetizer</option>
+                                <option value="Beverage">Beverage</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Special">Special</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="price">Price (₹)</label>
+                            <input type="number" step="0.01" id="price" name="price" placeholder="150.00" required>
+                        </div>
+
+                        <button type="submit" style="height: 45px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                            </svg>
+                            Add Dish
+                        </button>
+                    </div>
+                </form>
+
+                {% if message %}
+                <div class="alert {% if 'Error' in message or 'required' in message or 'exists' in message %}alert-danger{% else %}alert-success{% endif %}" style="margin-top: 16px;">
+                    {{ message }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Active Menu Table -->
+            <h2>Current Active Menu Items</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Dish Name</th>
+                            <th>Category</th>
+                            <th>Unit Price</th>
+                            <th>Status</th>
+                            <th style="text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td><strong>#{{ item['id'] }}</strong></td>
+                            <td><strong>{{ item['name'] }}</strong></td>
+                            <td>
+                                <span class="badge badge-accepted">
+                                    {{ item['category'] or 'Main Course' }}
+                                </span>
+                            </td>
+                            <td><strong style="color: var(--text-heading);">₹{{ "%.2f"|format(item['price']) }}</strong></td>
+                            <td>
+                                <span class="badge badge-available">
+                                    Available
+                                </span>
+                            </td>
+                            <td style="text-align: center;">
+                                <form action="/delete_menu_item/{{ item['id'] }}" method="POST" style="margin:0;" onsubmit="return confirm('Delete {{ item['name'] }} from the menu?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                No dishes in the menu yet. Use the form above to add your first dish!
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        OrderOps &bull; Restaurant Menu Administration
+    </footer>
+
+</body>
+</html>
